@@ -1,0 +1,248 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bilingual Tamil and English income and expense tracker.">
+    <title>My Finance Tracker | குடும்ப கணக்கு</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <div class="brand">
+        <div class="brand-icon">₹</div>
+        <div>
+            <h1 data-i18n="appTitle">Finance Tracker</h1>
+            <p data-i18n="appSubtitle">Manage your money smartly</p>
+        </div>
+    </div>
+
+    <div class="header-actions">
+        <select id="languageSelect" aria-label="Select language">
+            <option value="en">English</option>
+            <option value="ta">தமிழ்</option>
+        </select>
+
+        <button id="themeToggle" class="theme-btn" type="button">
+            🌙 Dark Mode
+        </button>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <div>
+            <h2 data-i18n="welcome">Welcome to your Dashboard 👋</h2>
+            <p data-i18n="welcomeSub">Track your income and expenses in one place.</p>
+        </div>
+        <div class="today-date" id="todayDate"></div>
+    </section>
+
+    <!-- SUMMARY -->
+
+    <section class="summary-grid">
+
+        <article class="summary-card income-card">
+            <div class="card-icon">↗</div>
+            <p data-i18n="totalIncome">Total Income</p>
+            <h2 id="totalIncome">₹0.00</h2>
+        </article>
+
+        <article class="summary-card expense-card">
+            <div class="card-icon">↘</div>
+            <p data-i18n="totalExpense">Total Expenses</p>
+            <h2 id="totalExpense">₹0.00</h2>
+        </article>
+
+        <article class="summary-card balance-card">
+            <div class="card-icon">₹</div>
+            <p data-i18n="balance">Available Balance</p>
+            <h2 id="balance">₹0.00</h2>
+        </article>
+
+    </section>
+
+    <!-- ADD TRANSACTION -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <h2 data-i18n="addTransaction">Add Transaction</h2>
+            <p data-i18n="addSub">Enter your income or expense details.</p>
+        </div>
+
+        <form id="transactionForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="description" data-i18n="description">Description</label>
+                    <input type="text" id="description"
+                        data-i18n-placeholder="descriptionPlaceholder"
+                        placeholder="e.g. College fees" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="amount" data-i18n="amount">Amount (₹)</label>
+                    <input type="number" id="amount"
+                        data-i18n-placeholder="amountPlaceholder"
+                        placeholder="Enter amount"
+                        min="0.01" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="type" data-i18n="type">Transaction Type</label>
+                    <select id="type" required>
+                        <option value="" data-i18n="selectType">Select type</option>
+                        <option value="income" data-i18n="income">Income</option>
+                        <option value="expense" data-i18n="expense">Expense</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category" data-i18n="category">Category</label>
+                    <select id="category" required>
+                        <option value="" data-i18n="selectCategory">Select category</option>
+                        <option value="Salary" data-i18n="Salary">Salary</option>
+                        <option value="Business" data-i18n="Business">Business</option>
+                        <option value="Food" data-i18n="Food">Food</option>
+                        <option value="Shopping" data-i18n="Shopping">Shopping</option>
+                        <option value="Education" data-i18n="Education">Education</option>
+                        <option value="Travel" data-i18n="Travel">Travel</option>
+                        <option value="Bills" data-i18n="Bills">Bills</option>
+                        <option value="Medical" data-i18n="Medical">Medical</option>
+                        <option value="Other" data-i18n="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="date" data-i18n="date">Date</label>
+                    <input type="date" id="date" required>
+                </div>
+
+            </div>
+
+            <p id="errorMessage" class="error-message" role="alert"></p>
+
+            <div class="form-actions">
+                <button type="submit" id="submitBtn" class="primary-btn"
+                    data-i18n="addButton">+ Add Transaction</button>
+
+                <button type="button" id="cancelEdit"
+                    class="secondary-btn hidden" data-i18n="cancel">
+                    Cancel Edit
+                </button>
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+            <h2 data-i18n="history">Transaction History</h2>
+            <p data-i18n="historySub">View and manage your transactions.</p>
+        </div>
+
+        <div class="filter-grid">
+
+            <div class="form-group">
+                <label for="searchInput" data-i18n="search">Search</label>
+                <input type="search" id="searchInput"
+                    data-i18n-placeholder="searchPlaceholder"
+                    placeholder="Search transactions...">
+            </div>
+
+            <div class="form-group">
+                <label for="filterType" data-i18n="filterType">Type</label>
+                <select id="filterType">
+                    <option value="all" data-i18n="allTransactions">All Transactions</option>
+                    <option value="income" data-i18n="income">Income</option>
+                    <option value="expense" data-i18n="expense">Expense</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="filterCategory" data-i18n="filterCategory">Category</label>
+                <select id="filterCategory">
+                    <option value="all" data-i18n="allCategories">All Categories</option>
+                    <option value="Salary" data-i18n="Salary">Salary</option>
+                    <option value="Business" data-i18n="Business">Business</option>
+                    <option value="Food" data-i18n="Food">Food</option>
+                    <option value="Shopping" data-i18n="Shopping">Shopping</option>
+                    <option value="Education" data-i18n="Education">Education</option>
+                    <option value="Travel" data-i18n="Travel">Travel</option>
+                    <option value="Bills" data-i18n="Bills">Bills</option>
+                    <option value="Medical" data-i18n="Medical">Medical</option>
+                    <option value="Other" data-i18n="Other">Other</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th data-i18n="description">Description</th>
+                        <th data-i18n="category">Category</th>
+                        <th data-i18n="date">Date</th>
+                        <th data-i18n="type">Type</th>
+                        <th data-i18n="amount">Amount</th>
+                        <th data-i18n="actions">Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transactionList"></tbody>
+            </table>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+            <div>📋</div>
+            <h3 data-i18n="emptyTitle">No Transactions Yet</h3>
+            <p data-i18n="emptySub">Add your first income or expense to get started!</p>
+        </div>
+
+    </section>
+
+    <!-- CATEGORY SUMMARY -->
+
+    <section class="panel">
+        <div class="section-heading">
+            <h2 data-i18n="categorySummary">Expense by Category</h2>
+            <p data-i18n="categorySub">Understand where your money goes.</p>
+        </div>
+
+        <div id="categorySummary" class="category-summary">
+            <p class="muted" data-i18n="noExpense">No expense data available.</p>
+        </div>
+    </section>
+
+    <!-- CSV EXPORT -->
+
+    <section class="export-section">
+        <button type="button" id="exportBtn" class="export-btn"
+            data-i18n="exportCSV">
+            ↓ Export Transactions as CSV
+        </button>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <p data-i18n="footer">
+        © 2026 Finance Tracker | Built with HTML, CSS & JavaScript
+    </p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
